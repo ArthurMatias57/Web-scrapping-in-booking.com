@@ -1,0 +1,28 @@
+Duvidas:
+
+- Como manipular arquivos pós ou pre download??
+- Como importar arquivos de um diretório acima do definido?? relativo ao que ele deve estar??
+- Em que tag está localizado o popUp?? Ele de alguma forma impede a função find_elements??
+- Fazer debug do path em find elements pra trocar o cambio
+- O que fazer quando é dificil a identificação do botão
+
+Comentários:
+
+use this for browser to not  automatically closing:
+`
+options = webdriver.ChromeOptions()
+options.add_experimental_option("detach", True)
+options.add_experimental_option('excludeSwitches', ['enable-logging'])
+driver = webdriver.Chrome(options=options)
+`
+
+Algoritmos:
+
+-   Substituir o valor das tags por 0    
+Thread:
+
+    navegador (não explícito, o objeto BOT inicia o navegdador) =  webdriver.Chrome() 
+    BOT.get(URL da booking)
+    BOT.implicitly_wait(15)
+    BOT.maximize_window()
+    BOT.find_elements("class name", "exchange_button")

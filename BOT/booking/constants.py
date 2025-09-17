@@ -1,0 +1,2 @@
+BASE_URL = "https://www.booking.com/?aid=2202411&label=affnetTP_374832271178548&chal_t=1754413699091&force_referer="
+exchange_button = "de576f5064 b46cd7aad7 e26a59bb37 dda427e6b5 acb3638563" #Aparentemente todos os botões são definidos por essa classe, mas cabe descobrir porque o erro com find elements
