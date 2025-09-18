@@ -43,35 +43,38 @@ class Booking(webdriver.Chrome):
         search_field = self.find_element(By.CSS_SELECTOR, 'input[name="ss"]')
         search_field.clear()
         search_field.send_keys(place)
-
         '''
         Opções:
 
-        -   //*[@id='autocomplete-result-0']/div
+        -   //*[@id='autocomplete-result-0']/div (funciona)
         -   //*[@data-testid="autocomplete-result"]/..
+        -   //div[data-testid='autocomplete-results-options']//li[@id='autocomplete-result-0']/div (feito por mim)
+        -   /html/body/div[3]/div[2]/div/div/form/div/div[1]/div/div/div[2]/div/div/ul/li[1]/div
         '''
-        clickingSearchOpt = self.find_element(By.XPATH, "//*[@id='autocomplete-result-0']/div")#(By.XPATH, '//*[@data-testid="autocomplete-result"]/..')
+        clickingSearchOpt = self.find_element(By.XPATH, "/html/body/div[3]/div[2]/div/div/form/div/div[1]/div/div/div[2]/div/div/ul/li[1]/div")#(By.XPATH, '//*[@data-testid="autocomplete-result"]/..')
+        time.sleep(2)
         clickingSearchOpt.click()
     
     def selecting_period(self): 
         data1 = self.find_element(
-                "css selector", "span[data-date='2025-08-06']"
+                "css selector", "span[data-date='2025-09-18']"
         )
         data1.click()
 
         data2 = self.find_element(
-            "css selector", "span[data-date='2025-08-12']"
+            "css selector", "span[data-date='2025-09-22']"
         )
         data2.click()
 
     def select_hosts(self, qtd_ad, qtd_cr, qtd_qtos): # 2, 0, 1
         # Diferente abordagem: identificar o texto de cada uma das 3 tags e os usar no for
-        qtdBtn = self.find_elements("xpath","//*[@id=':ri:'']/div/div[1]/div[2]/button[2]")
+        qtdBtn = self.find_elements("xpath","//*[@id=':ri:']/div/div[1]/div[2]/button[2]")
         
-        minAd = self.find_element(By.ID, "group_adults").get_attribute('min')
-        minCri = self.find_element(By.ID, "group_children").get_attribute('min')
-        minQts = self.find_element(By.ID, "no_rooms").get_attribute('min')
-        
+        minAd = self.find_element(By.XPATH, "//*[@id='groups_adults']").get_attribute('min')
+        minCri = self.find_element(By.XPATH, "//*[@id='groups_children']]").get_attribute('min')
+        minQts = self.find_element(By.XPATH, "//*[@id='no_rooms']']").get_attribute('min')
+        minAd = int(minAd)
+
         for minAd in range(minAd, qtd_ad):
             qtdBtn[0].click()
         

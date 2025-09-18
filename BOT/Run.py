@@ -10,6 +10,7 @@ with Booking() as bot:
     bot.changing_currency('USD')
     bot.place_to_go('New york')
     bot.selecting_period()
-    bot.select_hosts(2, 0, 1)
+    #bot.select_hosts(2, 0, 1)
+    bot.search()
     time.sleep(2)
 
