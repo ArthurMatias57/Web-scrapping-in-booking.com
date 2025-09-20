@@ -12,5 +12,5 @@ with Booking() as bot:
     bot.selecting_period()
     #bot.select_hosts(2, 0, 1)
     bot.search()
-    time.sleep(2)
-
+    bot.apply_filtrations(5)
+    time.sleep(3)

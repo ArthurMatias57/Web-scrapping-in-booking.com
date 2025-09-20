@@ -5,6 +5,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver import ActionChains
 from selenium import webdriver
 from .import constants as const
+from booking.BookingFiltration import *
 import time
 import os
 
@@ -51,8 +52,8 @@ class Booking(webdriver.Chrome):
         -   //div[data-testid='autocomplete-results-options']//li[@id='autocomplete-result-0']/div (feito por mim)
         -   /html/body/div[3]/div[2]/div/div/form/div/div[1]/div/div/div[2]/div/div/ul/li[1]/div
         '''
-        clickingSearchOpt = self.find_element(By.XPATH, "/html/body/div[3]/div[2]/div/div/form/div/div[1]/div/div/div[2]/div/div/ul/li[1]/div")#(By.XPATH, '//*[@data-testid="autocomplete-result"]/..')
-        time.sleep(2)
+        clickingSearchOpt = self.find_element(By.XPATH, "//*[@id='autocomplete-result-0']/div")#(By.XPATH, '//*[@data-testid="autocomplete-result"]/..')
+        time.sleep(1)
         clickingSearchOpt.click()
     
     def selecting_period(self): 
@@ -87,3 +88,8 @@ class Booking(webdriver.Chrome):
     def search(self):
          submit = self.find_element("css selector", "button[type='submit']")
          submit.click()
+
+    def apply_filtrations(self, star_number):
+        filtration = Booking_filtration(driver=self)
+        filtration.stars_rating(star_number)
+        filtration.sort_by_lowest_price()
