@@ -6,6 +6,7 @@ from selenium.webdriver import ActionChains
 from selenium import webdriver
 from .import constants as const
 from booking.BookingFiltration import *
+from booking_report import *
 import time
 import os
 
@@ -93,3 +94,8 @@ class Booking(webdriver.Chrome):
         filtration = Booking_filtration(driver=self)
         filtration.stars_rating(star_number)
         filtration.sort_by_lowest_price()
+
+    def receive_report(self):
+        #elton corta o cabelo fdp
+        newList = bookingReport(driver=self)
+        print(newList.pull_boxes_data())

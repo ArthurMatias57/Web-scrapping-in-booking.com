@@ -37,4 +37,3 @@ class Booking_filtration:
 
         sort = self.driver.find_element(By.CSS_SELECTOR, "button[aria-label='Preço (mais baixo primeiro)']")
         sort.click()
-
